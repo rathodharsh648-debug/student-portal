@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Student Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand">Student Portal<small>Prestige Institute of Technology</small></div>
+  <nav aria-label="Main">
+    <a href="#dashboard" data-v="dashboard">Dashboard</a>
+    <a href="#attendance" data-v="attendance">Attendance</a>
+    <a href="#assignments" data-v="assignments">Assignments</a>
+    <a href="#results" data-v="results">Results</a>
+    <a href="#exam-form" data-v="exam-form">Exam form</a>
+  </nav>
+  <button class="theme" id="theme" type="button">Switch theme</button>
+  <button class="theme" id="reset" type="button" style="margin-top:6px">Reset demo data</button>
+</aside>
+<main>
+  <div class="top">
+    <h1 id="title">Dashboard</h1>
+    <div class="who"><div class="av">AS</div><div><strong style="color:var(--ink)">Aarav Sharma</strong><br><span style="font-size:14px">B.Tech CSE, Semester 5</span></div></div>
+  </div>
+
+  <section class="view" id="v-dashboard">
+    <div class="cards" id="cards"></div>
+    <div class="two">
+      <div class="panel"><h2>Assignments due soon</h2><ul id="dueSoon"></ul></div>
+      <div class="panel"><h2>Notices</h2><ul id="notices"></ul></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-attendance">
+    <div class="cards" id="acards"></div>
+    <p class="muted">Attendance is updated by your faculty. You can only view it here.</p>
+    <div class="panel scroll"><table><thead><tr><th>Subject</th><th class="num">Attended</th><th class="num">Absent</th><th class="num">Total classes</th></tr></thead><tbody id="atbody"></tbody></table></div>
+  </section>
+
+  <section class="view" id="v-assignments">
+    <div class="tabs" id="atabs"></div>
+    <div class="panel scroll"><table><thead><tr><th>Subject</th><th>Assignment</th><th>Due date</th><th>Status</th><th></th></tr></thead><tbody id="abody"></tbody></table></div>
+  </section>
+
+  <section class="view" id="v-results">
+    <div class="panel">
+      <div class="sel"><label for="sem"><strong>Semester</strong></label><select id="sem"></select></div>
+      <div class="scroll"><table><thead><tr><th>Subject</th><th class="num">Credits</th><th class="num">Internal (40)</th><th class="num">External (60)</th><th class="num">Total (100)</th><th>Grade</th></tr></thead><tbody id="rbody"></tbody></table></div>
+      <div class="sum" id="rsum"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-exam-form">
+    <div class="panel" id="formBox">
+      <h2>End-semester exam form, Semester 5</h2>
+      <p class="muted" id="last"></p>
+      <form id="ef">
+        <div class="fg">
+          <label>Full name<input type="text" id="fn" value="Aarav Sharma" required></label>
+          <label>Enrollment number<input type="text" id="en" value="0827CS231045" required></label>
+          <label>Mobile number<input type="tel" id="mb" inputmode="numeric" pattern="[0-9]{10}" placeholder="10-digit number" required></label>
+          <label>Semester<select id="sm"><option>Semester 5</option></select></label>
+        </div>
+        <h3 style="font-size:16px">Regular papers (included in the base fee)</h3>
+        <div id="reg"></div>
+        <h3 style="font-size:16px;margin-top:12px">Backlog papers (optional, ₹400 each)</h3>
+        <div id="bk"></div>
+        <div class="fee"><span>Total exam fee</span><b id="fee">₹1,200</b></div>
+        <label class="chk"><input type="checkbox" id="dec" required> I confirm that the details above are correct.</label>
+        <button class="btn pri" type="submit" style="margin-top:10px">Submit exam form</button>
+      </form>
+    </div>
+  </section>
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

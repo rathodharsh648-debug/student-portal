@@ -1,0 +1,194 @@
+
+:root {
+  --bg: #F1F4F9;
+  --surface: #fff;
+  --ink: #14213D;
+  --muted: #5B6578;
+  --line: #DCE1EA;
+  --accent: #1F6FB2;
+  --side: #14213D;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px Arial, sans-serif;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  min-height: 100vh;
+}
+
+aside {
+  background: var(--side);
+  color: white;
+  padding: 20px;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+nav a:hover, nav a.on {
+  background: var(--accent);
+}
+
+main {
+  padding: 24px;
+}
+
+.top, .who {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.card, .panel {
+  background: var(--surface);
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.card .l, .muted {
+  color: var(--muted);
+}
+
+.card .v {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.two, .fg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.view {
+  display: none;
+}
+
+.view.on {
+  display: block;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+.tabs, .sel {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+button, select, input {
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn.pri, .tab.on {
+  background: var(--accent);
+  color: white;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+}
+
+th, td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.fee, .sum {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 15px 0;
+}
+
+@media (max-width: 820px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  aside {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  nav {
+    flex-direction: row;
+    margin: 0;
+  }
+
+  nav a {
+    white-space: nowrap;
+  }
+
+  .two, .fg {
+    grid-template-columns: 1fr;
+  }
+
+  main {
+    padding: 14px;
+  }
+}
